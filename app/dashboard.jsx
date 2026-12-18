@@ -27,7 +27,6 @@ export default function Dashboard({ parts }) {
           orders: "Manage orders",
           transactions: "Transactions",
           reviews: "Manage reviews",
-          purchases: "My orders",
         }
       : shop
         ? {
@@ -39,7 +38,7 @@ export default function Dashboard({ parts }) {
           ? { purchases: "My purchases" }
           : { orders: "My orders", "become-seller": "Become a Seller" }),
     ...(!admin && { reviews: "My reviews" }),
-    wishlist: "Wishlist",
+    ...(!admin && { wishlist: "Wishlist" }),
     profile: "Profile settings",
   };
   if (!Object.hasOwn(nav, tab)) return <Failure denied />;

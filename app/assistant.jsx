@@ -55,7 +55,7 @@ export default function Assistant() {
                     href={"/listings/" + y._id}
                     onClick={() => toggle(false)}
                   >
-                    {y.title} · {cash(y.price)} · {y.location}
+                    {y.title} · {cash(y.price)} · {y.condition} · {y.location}
                   </Link>
                 ))}
                 {x.category && (

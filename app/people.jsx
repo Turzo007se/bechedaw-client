@@ -76,6 +76,12 @@ export default function People({ sellers }) {
                 </p>
                 <b>{x.businessName || x.app?.businessName}</b>
                 <p>{x.businessDescription || x.app?.businessDescription}</p>
+                {x.app?.history?.map((decision, i) => (
+                  <p key={i}>
+                    {new Date(decision.reviewedAt).toLocaleDateString()} ·{" "}
+                    {decision.status}
+                  </p>
+                ))}
                 {x.app?.nidOrDocument && (
                   <img
                     className="product"

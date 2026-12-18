@@ -90,6 +90,13 @@ export default function Provider({ children }) {
     return () => window.removeEventListener("focus", load);
   }, []);
   useEffect(() => {
+    if (user?.app?.status !== "pending") return;
+    const timer = setInterval(() => {
+      if (!document.hidden) load();
+    }, 30000);
+    return () => clearInterval(timer);
+  }, [user?.app?.status]);
+  useEffect(() => {
     api("/categories")
       .then(categories)
       .catch((e) => tell(e.message));

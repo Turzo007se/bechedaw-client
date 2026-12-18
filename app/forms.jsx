@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 export const values = (e) => {
   e.preventDefault();
   return Object.fromEntries(new FormData(e.currentTarget));
@@ -34,49 +34,67 @@ export function Picture({
 }) {
   const [src, set] = useState(value),
     [err, error] = useState("");
+  const selection = useRef(0);
+  async function choose(e) {
+    const input = e.currentTarget,
+      file = input.files[0];
+    if (!file) return;
+    const current = ++selection.current;
+    input.setCustomValidity("Checking image…");
+    try {
+      if (
+        file.size > 690000 ||
+        !["image/jpeg", "image/webp", "image/png"].includes(file.type)
+      )
+        throw Error();
+      const bitmap = await createImageBitmap(file),
+        pixels = bitmap.width * bitmap.height;
+      bitmap.close();
+      if (pixels > 20000000) throw Error();
+      const result = await new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+      if (current === selection.current) {
+        set(result);
+        error("");
+      }
+    } catch {
+      if (current === selection.current)
+        error(
+          "Invalid image. Choose a JPEG, PNG or WebP up to 690 KB and 20 megapixels.",
+        );
+    } finally {
+      if (current === selection.current) {
+        input.value = "";
+        input.setCustomValidity("");
+      }
+    }
+  }
   return (
-    <label>
-      {label}
-      <input
-        type="file"
-        accept="image/jpeg,image/webp,image/png"
-        onChange={(e) => {
-          const file = e.target.files[0];
-          if (!file) return;
-          if (file.size > 690000) {
-            error("Choose a photo under 680 KB");
-            set("");
-            return;
-          }
-          const reader = new FileReader();
-          reader.onload = () => {
-            set(reader.result);
-            error("");
-          };
-          reader.readAsDataURL(file);
-        }}
-      />
-      {err && <span>{err}</span>}
-      {src.startsWith("data:") || src.startsWith("/") ? (
+    <div>
+      <label>
+        {label} · up to 690 KB
+        <input
+          type="file"
+          accept="image/jpeg,image/webp,image/png"
+          required={!optional && !src}
+          onChange={choose}
+        />
+      </label>
+      {err && <span role="alert">{err}</span>}
+      {src && (
         <>
           <input type="hidden" value={src} name={name} />
+          <img className="thumb" src={src} alt="Preview" />
           <button type="button" onClick={() => set("")}>
             Remove photo
           </button>
         </>
-      ) : (
-        <input
-          value={src}
-          onChange={(e) => set(e.target.value)}
-          name={name}
-          type="url"
-          placeholder="Or paste an HTTPS image URL"
-          pattern="https://.+"
-          required={!optional}
-        />
       )}
-      {src && <img className="thumb" src={src} alt="Preview" />}
-    </label>
+    </div>
   );
 }
 export function Business({ user }) {

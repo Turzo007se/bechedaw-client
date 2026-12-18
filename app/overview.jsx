@@ -52,6 +52,23 @@ export default function Overview({ transactions = false }) {
                   field="amount"
                 />
               </div>
+              {data.sellers && (
+                <section>
+                  <h2>Seller performance</h2>
+                  {data.sellers.length ? (
+                    data.sellers.map((s) => (
+                      <div className="row panel" key={s._id}>
+                        <strong>{s.name}</strong>
+                        <span>{s.listings} listings</span>
+                        <span>{s.orders} orders</span>
+                        <b>{cash(s.revenue)}</b>
+                      </div>
+                    ))
+                  ) : (
+                    <p>No approved sellers yet.</p>
+                  )}
+                </section>
+              )}
               <h2>Recent orders</h2>
               <Orders short mode={selling(u) ? "sales" : "orders"} />
               {u.role === "user" && (

@@ -77,11 +77,11 @@ export function Nav() {
                 <Link
                   href={
                     u.role === "admin"
-                      ? "/dashboard/admin/purchases"
+                      ? "/dashboard/admin/orders"
                       : purchases(u)
                   }
                 >
-                  My Orders
+                  {u.role === "admin" ? "Manage Orders" : "My Orders"}
                 </Link>
                 <Link href={base(u) + "/profile"}>Profile Settings</Link>
                 <button
@@ -116,6 +116,10 @@ export function Nav() {
 }
 export function Footer() {
   const { tell } = useShop();
+  const share = encodeURIComponent(
+    process.env.NEXT_PUBLIC_SITE_URL ||
+      "https://web-production-0508aa33.up.railway.app",
+  );
   return (
     <footer>
       <div className="wrap foot">
@@ -123,14 +127,18 @@ export function Footer() {
           <Logo />
           <p>A community marketplace for pre-owned goods across Bangladesh.</p>
           <div className="flex gap-4">
-            <a href="https://facebook.com" aria-label="Facebook">
+            Share{" "}
+            <a
+              href={"https://www.facebook.com/sharer/sharer.php?u=" + share}
+              aria-label="Share on Facebook"
+            >
               Facebook
             </a>
-            <a href="https://x.com" aria-label="X">
+            <a
+              href={"https://x.com/intent/post?url=" + share}
+              aria-label="Share on X"
+            >
               𝕏
-            </a>
-            <a href="https://instagram.com" aria-label="Instagram">
-              Instagram
             </a>
           </div>
         </div>
@@ -147,8 +155,7 @@ export function Footer() {
         <div>
           <b>Help</b>
           <Link href="/terms">Terms</Link>
-          <a href="mailto:hello@bechedaw.com">hello@bechedaw.com</a>Dhaka,
-          Bangladesh
+          <Link href="/contact">Contact support</Link>Dhaka, Bangladesh
         </div>
         <form
           onSubmit={(e) => {

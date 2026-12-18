@@ -34,10 +34,18 @@ export function Info({ slug }) {
             <>
               <h1>Contact us</h1>
               <p>
-                For help with an order or seller application, include the
-                reference number. Keep payment and identity details private.
+                To request a refund, open your order in the dashboard. For a
+                seller application, check your latest decision and
+                notifications.
               </p>
-              <a href="mailto:hello@bechedaw.com">hello@bechedaw.com</a>
+              <Link href="/dashboard">Open dashboard</Link>
+              <p>
+                For technical problems, use our public issue tracker. Keep order
+                numbers, identity documents and personal details private.
+              </p>
+              <a href="https://github.com/Turzo007se/bechedaw-client/issues/new">
+                Report a site issue on GitHub
+              </a>
               <p>Dhaka, Bangladesh</p>
             </>
           ),

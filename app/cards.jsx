@@ -3,6 +3,7 @@ import { Heart, MapPin, ArrowUpRight } from "lucide-react";
 import { useShop, cash, Empty } from "./state";
 export function Save({ item }) {
   const { user, change, router } = useShop();
+  if (user?.role === "admin") return null;
   const saved = user?.wishlist?.includes(item._id);
   return (
     <button

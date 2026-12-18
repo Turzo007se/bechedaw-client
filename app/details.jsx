@@ -37,7 +37,9 @@ export default function Details({ id, checkout }) {
               <BadgeCheck />
               {x.seller.businessName || x.seller.name}
             </h3>
-            {checkout ? (
+            {user?.role === "admin" ? (
+              <Link href="/dashboard/admin/listings">Manage listings</Link>
+            ) : checkout ? (
               <form
                 onSubmit={(e) => {
                   e.preventDefault();
