@@ -75,7 +75,7 @@ export default function Details({ id, checkout }) {
                 Buy now
               </Link>
             )}
-            <h3 className="mt-6">Seller reviews ({x.reviews.length})</h3>
+            <h3 className="mt-6">Seller reviews ({x.reviews.length}) {x.average && " · ★ "+x.average.toFixed(1)}</h3>
             {x.reviews.map((r) => (
               <p key={r._id}>
                 {"★".repeat(r.rating)} · {r.name} — {r.comment}
@@ -87,3 +87,4 @@ export default function Details({ id, checkout }) {
     </Wait>
   );
 }
+

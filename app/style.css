@@ -275,7 +275,7 @@ header {
 .intro h1 {
   font-size: clamp(50px, 5.2vw, 76px);
   line-height: 1.04;
-  letter-spacing: -0.06em;
+  letter-spacing: -0.047em; word-spacing: 0.05em;
   margin: 20px 0;
 }
 em {
@@ -932,3 +932,4 @@ input::file-selector-button {
     font-size: 28px;
   }
 }
+

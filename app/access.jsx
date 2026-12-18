@@ -24,6 +24,7 @@ export default function Access({ register }) {
               email: data.email,
               password: data.password,
             });
+            await api("/account/me",null,true);
           },
           register ? "Account created" : "Welcome back",
           next && /^\/(checkout|dashboard|orders)\//.test(next)
@@ -70,3 +71,4 @@ export default function Access({ register }) {
     </form>
   );
 }
+

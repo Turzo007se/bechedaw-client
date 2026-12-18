@@ -13,7 +13,7 @@ export function Profile() {
       <Field
         name="phone"
         type="tel"
-        pattern="[+0-9 ()\\-]{6,24}"
+        pattern="[+0-9 ]{6,24}"
         optional
         value={u.phone}
       />
@@ -42,3 +42,4 @@ export function Apply() {
     </div>
   );
 }
+

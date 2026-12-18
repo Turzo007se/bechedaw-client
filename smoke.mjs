@@ -28,6 +28,18 @@ try{
  await page.getByText('Recent orders').waitFor()
  await page.goto(url+'/dashboard/admin')
  await page.getByText('Access denied').waitFor()
+ await page.goto(url+'/dashboard/user/profile')
+ await page.locator('input[name=name]').waitFor()
+ await page.goto(url+'/listings?q=backpack')
+ await page.locator('article a').first().click()
+ await page.getByText('Buy now').click()
+ await page.fill('textarea[name=address]','Dhaka, Bangladesh')
+ await page.getByText('Simulate payment locally').click()
+ await page.getByText('PDF receipt').first().waitFor()
+ const download=page.waitForEvent('download')
+ await page.getByText('PDF receipt').first().click()
+ assert.match((await download).suggestedFilename(),/\.pdf$/)
  assert.deepEqual(errors,[])
  console.log('Browser checks passed')
 }finally{await browser.close()}
+

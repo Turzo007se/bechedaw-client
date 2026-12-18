@@ -8,7 +8,6 @@ import {
   Bike,
   Shirt,
   MonitorSmartphone,
-  ArrowUpRight,
   Tag,
 } from "lucide-react";
 import Link from "next/link";
