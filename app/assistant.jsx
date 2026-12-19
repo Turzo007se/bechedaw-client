@@ -1,8 +1,10 @@
 import { useState, useRef, useEffect } from "react";
 import { Sparkles, X, Send } from "lucide-react";
 import Link from "next/link";
-import { api, cash } from "./state";
+import { api, cash, useShop } from "./state";
+import { priceCategory, priceRange } from "./category-prices.mjs";
 export default function Assistant() {
+  const { cats } = useShop();
   const [open, toggle] = useState(false),
     [chat, set] = useState([]),
     [busy, spin] = useState(false),
@@ -19,12 +21,18 @@ export default function Assistant() {
     spin(true);
     e.target.reset();
     try {
-      const result = await api("/assistant", {
-        messages: next
-          .filter((x) => x.q)
-          .map((x) => x.q)
-          .slice(-6),
-      });
+      const category = priceCategory(
+        q,
+        cats.length ? cats : await api("/categories"),
+      );
+      const result = category
+        ? await priceRange(category, api, cash)
+        : await api("/assistant", {
+            messages: next
+              .filter((x) => x.q)
+              .map((x) => x.q)
+              .slice(-6),
+          });
       set([...next, result]);
     } catch (e) {
       set([...next, { reply: e.message + " Please retry." }]);
