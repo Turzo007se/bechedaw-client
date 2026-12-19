@@ -4,7 +4,7 @@ A community marketplace for pre-owned goods in Bangladesh. Verified sellers subm
 
 [Client repository](https://github.com/Turzo007se/bechedaw-client) · [API repository](https://github.com/Turzo007se/bechedaw-server)
 
-[Hosted site](https://web-production-0508aa33.up.railway.app) is deployed on Railway. After redeploying, verify the [API health check](https://web-production-0508aa33.up.railway.app/api/health) and confirm that Atlas allows the current outbound IP of the API service. Local site runs at http://localhost:3000.
+[Hosted site](https://web-production-0508aa33.up.railway.app) uses a Railway frontend and a [Render API](https://bechedaw-api.onrender.com/api/health) in Singapore. Verify the [proxied health check](https://web-production-0508aa33.up.railway.app/api/health) after deploying. Atlas allows the service's shared regional outbound ranges. Check Render's Connect → Outbound list if the region or provider ranges change. The free API can take about a minute to wake after 15 idle minutes. Local site runs at http://localhost:3000.
 
 ## Hosted evaluation
 
@@ -49,11 +49,11 @@ These accounts are only created automatically in the local database. Use fiction
 
 ## Deployment
 
-Run two Node services. Use `npm ci` on each and `npm run build` on the client. Both use `npm start`. On Railway, deploy each repository as its own service. Assign the frontend HTTPS domain and set API_ORIGIN to the Express service origin **before building**. Set APP_URL on the server to the frontend origin without a trailing slash. The frontend proxies /api so cookies stay first party.
+Run two Node services. Use `npm ci` on each and `npm run build` on the client. Both use `npm start`. Deploy the Next.js client on Railway and the Express API on Render. Assign the frontend HTTPS domain and set API_ORIGIN to https://bechedaw-api.onrender.com **before building**. Set APP_URL on the server to the frontend origin without a trailing slash. The frontend proxies /api so cookies stay first party.
 
 Set server variables from .env.example using your host's secrets manager. Use NODE_ENV=production, an Atlas replica set URI, a dedicated DB_NAME and a persistent random BETTER_AUTH_SECRET of at least 32 characters. On an empty database set ADMIN_EMAIL and ADMIN_PASSWORD. Optionally set a different DEMO_PASSWORD for buyer and seller sample accounts on an isolated assessment deployment. Remove bootstrap passwords from the host after initial seeding. Never publish actual passwords or API keys.
 
-Set STRIPE_SECRET_KEY for test mode and configure checkout.session.completed and checkout.session.expired to POST to the site's /api/webhook. Save the signing secret as STRIPE_WEBHOOK_SECRET. Verify that the Stripe account supports BDT. Set GEMINI_API_KEY and GEMINI_MODEL to a model enabled for your account. Verify /api/health, login and reload each role, complete a test payment and check the AI response before submission.
+Set STRIPE_SECRET_KEY for test mode and configure checkout.session.completed and checkout.session.expired to POST to https://bechedaw-api.onrender.com/api/webhook. Save the signing secret as STRIPE_WEBHOOK_SECRET. Verify that the Stripe account supports BDT. Set GEMINI_API_KEY and GEMINI_MODEL to a model enabled for your account. Verify /api/health, login and reload each role, complete a test payment and check the AI response before submission.
 
 ## Tests
 
